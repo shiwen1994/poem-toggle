@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>李白诗选</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      padding: 20px;
+    }
+    .poem-card {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 40px 36px;
+      max-width: 560px;
+      width: 100%;
+      text-align: center;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+      transition: opacity 0.4s ease;
+    }
+    .poem-card.hidden {
+      opacity: 0;
+      display: none;
+    }
+    .poem-title {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f0d080;
+      margin-bottom: 8px;
+      letter-spacing: 2px;
+    }
+    .poem-author {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+    }
+    .poem-content {
+      font-size: 18px;
+      line-height: 2.2;
+      color: #e8e8e8;
+      white-space: pre-line;
+    }
+    .toggle-btn {
+      margin-top: 32px;
+      padding: 12px 36px;
+      font-size: 15px;
+      color: #1a1a2e;
+      background: linear-gradient(135deg, #f0d080, #e8a830);
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      font-weight: 600;
+      letter-spacing: 1px;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .toggle-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(240, 208, 128, 0.35);
+    }
+    .toggle-btn:active {
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="poem-card" id="card1">
+    <div class="poem-title">静夜思</div>
+    <div class="poem-author">唐 · 李白</div>
+    <div class="poem-content">床前明月光，
+疑是地上霜。
+举头望明月，
+低头思故乡。</div>
+  </div>
+
+  <div class="poem-card hidden" id="card2">
+    <div class="poem-title">望庐山瀑布</div>
+    <div class="poem-author">唐 · 李白</div>
+    <div class="poem-content">日照香炉生紫烟，
+遥看瀑布挂前川。
+飞流直下三千尺，
+疑是银河落九天。</div>
+  </div>
+
+  <button class="toggle-btn" onclick="toggle()">换一首</button>
+
+  <script>
+    let current = 1;
+    function toggle() {
+      document.getElementById('card' + current).classList.add('hidden');
+      current = current === 1 ? 2 : 1;
+      document.getElementById('card' + current).classList.remove('hidden');
+    }
+  </script>
+
+</body>
+</html>
